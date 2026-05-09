@@ -1,0 +1,11 @@
+# Web API
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+
+# Computer vision pipeline
+ultralytics>=8.2.0          # YOLOv8 + ByteTrack
+opencv-python-headless>=4.9
+numpy>=1.26
+# torch is pulled transitively by ultralytics; if you need a specific CUDA
+# build, install it first from the PyTorch index before `pip install -r`.
