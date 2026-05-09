@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - ALLOWED_ORIGINS=http://localhost:8080
+      - MAX_UPLOAD_MB=500
+    volumes:
+      - backend-uploads:/app/backend/uploads
+      - backend-cache:/app/backend/.cache
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend-uploads:
+  backend-cache:
